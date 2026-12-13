@@ -1,35 +1,24 @@
-import { useState } from 'react';
-import Intro from '@/components/cinema/Intro';
+import Guide from '@/components/cinema/Guide';
 import Hero from '@/components/cinema/Hero';
-import Work from '@/components/cinema/Work';
-import { Cursor } from '@/components/cinema/primitives';
-import { Consulting, FAQ, Offers, ProofBar, StickyCTA } from '@/components/cinema/Sales';
-import { CaseFiles, Contact, Footer, Process, Ticker, Voices } from '@/components/cinema/Sections';
+import Shell from '@/components/cinema/Shell';
+import SelectedWork from '@/components/cinema/SelectedWork';
+import { FAQ, Offers, ProofBar } from '@/components/cinema/Sales';
+import { CaseFiles, Contact, Process, Voices } from '@/components/cinema/Sections';
 
-const Index = () => {
-  const [ready, setReady] = useState(false);
-
-  return (
-    <div className="grain relative min-h-screen bg-ink text-bone overflow-x-clip">
-      <Intro onDone={() => setReady(true)} />
-      <Cursor />
-      <StickyCTA />
-      <main>
-        <Hero ready={ready} />
-        <ProofBar />
-        <Ticker />
-        <Work />
-        <CaseFiles />
-        <Offers />
-        <Consulting />
-        <Voices />
-        <Process />
-        <FAQ />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
-  );
-};
+/** Order follows a client's questions: can you do my project, does it work, what do I get, how do we start. */
+const Index = () => (
+  <Shell title="Anand Chowdari | Retention Video Editor & Motion Designer">
+    <Hero />
+    <Guide />
+    <SelectedWork />
+    <ProofBar />
+    <CaseFiles />
+    <Offers />
+    <Process />
+    <Voices />
+    <FAQ />
+    <Contact />
+  </Shell>
+);
 
 export default Index;

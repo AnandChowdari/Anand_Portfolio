@@ -1,42 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { ArrowUpRight, Calendar, Check, Plus } from 'lucide-react';
-import { EASE, EASE_OUT, FadeUp, Reveal, useBooking, type BookingKind } from './primitives';
-
-/* ───────── Rotating word (hero) ───────── */
-export function RotatingWord({ words, ready }: { words: string[]; ready: boolean }) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (!ready) return;
-    const t = setInterval(() => setI((n) => (n + 1) % words.length), 2200);
-    return () => clearInterval(t);
-  }, [ready, words.length]);
-  return (
-    <span className="relative inline-grid overflow-hidden align-bottom">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={i}
-          initial={{ y: '100%' }}
-          animate={{ y: '0%' }}
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="font-display italic text-ember whitespace-nowrap"
-        >
-          {words[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
+import type { FormatId } from '@/data/guide';
+import { allWork } from '@/data/work';
+import { useBrief } from './brief';
+import { ClipCard, EASE, FadeUp, Reveal, useBooking } from './primitives';
 
 /* ───────── Section heading (shared) ───────── */
-export function SectionHead({ kicker, title, italic, aside }: { kicker: string; title: string; italic: string; aside?: string }) {
+export function SectionHead({ title, italic, aside }: { title: string; italic: string; aside?: string }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-16">
       <div className="lg:col-span-7">
-        <FadeUp className="hud text-ash flex items-center gap-3 mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-ember" /> {kicker}
-        </FadeUp>
         <h2 className="font-display text-bone text-6xl sm:text-7xl lg:text-8xl leading-[0.9]">
           <Reveal>
             {title} <span className="italic text-bone/55">{italic}</span>
@@ -77,160 +51,52 @@ export function ProofBar() {
 }
 
 /* ───────── Offers (done-for-you editing) ───────── */
-const offers = [
+const offers: { format: FormatId; sample: string; name: string; for: string; points: string[]; cta: string }[] = [
   {
-    n: '01',
-    name: 'VSL & Ad Edit',
+    format: 'ads',
+    sample: 'av-admissions',
+    name: 'Ads & Product Demos',
     for: 'Founders running paid traffic',
+    cta: 'Start an ad brief',
     points: ['Hook testing — 3 opening variants', 'Direct-response pacing & captions', 'Motion graphics that sell the offer', 'Cutdowns for every placement'],
   },
   {
-    n: '02',
+    format: 'youtube',
+    sample: 'hl-ceo',
     name: 'Long-form YouTube',
     for: 'Channels that need watch-time',
+    cta: 'Start a YouTube brief',
     points: ['Story structure & retention edit', 'Data-viz, kinetic type, B-roll', 'Sound design & colour grade', 'Shorts cut from every episode'],
-    featured: true,
   },
   {
-    n: '03',
+    format: 'reels',
+    sample: 'tl-sellbird',
     name: 'Short-form Retainer',
     for: 'Brands posting every week',
+    cta: 'Start a reels brief',
     points: ['Monthly reel volume, on schedule', 'Trend-aware hooks & formats', '3D / motion explainers on request', 'One editor who knows your brand'],
   },
 ];
 
 export function Offers() {
   const book = useBooking();
+  const { update } = useBrief();
   return (
     <section id="services" className="bg-ink py-20 sm:py-28 border-t border-bone/10">
       <div className="wrap">
         <SectionHead
-          kicker="Done-for-you editing"
-          title="Pick your"
-          italic="growth lever."
-          aside="Every project is quoted to scope. Book a short call, tell me the goal, and you'll get a clear price and timeline."
+          title="What I make"
+          italic="for you."
+          aside="Every project is quoted to scope. Share a short brief, and you'll get a clear price and timeline after the call."
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {offers.map((o, i) => (
-            <motion.button
-              key={o.n}
-              type="button"
-              onClick={() => book('project')}
-              data-cursor="Book"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10% 0px' }}
-              transition={{ duration: 0.9, ease: EASE_OUT, delay: i * 0.1 }}
-              className={`group relative text-left flex flex-col h-full rounded-xl p-7 sm:p-8 overflow-hidden border transition-colors duration-500 ${
-                o.featured ? 'bg-bone text-ink border-bone' : 'bg-[#100e0c] text-bone border-bone/15 hover:border-bone/40'
-              }`}
-            >
-              <span className="absolute inset-0 bg-ember translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(.76,0,.24,1)]" />
-              <span className="relative flex justify-between items-center h-6">
-                <span className="hud opacity-60 group-hover:text-ink">{o.n}</span>
-                {o.featured && <span className="hud !text-[9px] rounded-full bg-ink text-bone px-3 py-1">Most popular</span>}
-              </span>
-              <span className="relative block font-display text-[44px] leading-[0.95] mt-8 group-hover:text-ink transition-colors">{o.name}</span>
-              <span className="relative block hud !text-[9.5px] opacity-60 mt-3 group-hover:text-ink">{o.for}</span>
-              <span className="relative block mt-8 space-y-3 text-[15px] group-hover:text-ink transition-colors">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 lg:gap-x-10 gap-y-16">
+          {offers.map((o) => (
+            <FadeUp key={o.name} className="flex flex-col">
+              <ClipCard clip={allWork.find((c) => c.id === o.sample)!} index="Sample" ratio="aspect-[4/3]" />
+              <h3 className="font-display text-bone text-4xl lg:text-5xl leading-[0.98] mt-6">{o.name}</h3>
+              <p className="text-bone/60 mt-2">{o.for}</p>
+              <ul className="mt-6 mb-8 space-y-3 text-[15px] text-bone/85">
                 {o.points.map((p) => (
-                  <span key={p} className="flex gap-3 items-start">
-                    <Check size={15} className="mt-1 shrink-0 opacity-60" />
-                    {p}
-                  </span>
-                ))}
-              </span>
-              <span className="relative mt-auto pt-10 flex items-center justify-between group-hover:text-ink">
-                <span className="text-base font-medium">Book a project call</span>
-                <span className={`w-11 h-11 rounded-full grid place-items-center transition-transform duration-500 group-hover:rotate-45 ${o.featured ? 'bg-ink text-bone' : 'border border-current'}`}>
-                  <ArrowUpRight size={18} />
-                </span>
-              </span>
-            </motion.button>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── Consulting & Mentorship (bookable sessions) ───────── */
-const sessions: {
-  kind: BookingKind;
-  tag: string;
-  title: string;
-  italic: string;
-  who: string;
-  length: string;
-  points: string[];
-  cta: string;
-}[] = [
-  {
-    kind: 'consult',
-    tag: 'For brands & creators',
-    title: 'Content',
-    italic: 'consultation.',
-    who: 'Founders, creators and marketing teams who want their videos to actually perform.',
-    length: '45 min · 1:1 video call',
-    points: [
-      'Audit of your current videos & retention drop-offs',
-      'Hook, format and pacing strategy for your niche',
-      'A content plan you can shoot next week',
-      'Recording + written action notes after the call',
-    ],
-    cta: 'Book a consultation',
-  },
-  {
-    kind: 'mentor',
-    tag: 'For video editors',
-    title: 'Editor',
-    italic: 'mentorship.',
-    who: 'Editors who want to level up their craft — and land better-paying clients.',
-    length: '60 min · 1:1 screen-share',
-    points: [
-      'Live review of your edits & portfolio',
-      'Pacing, sound design & motion workflows I use',
-      'How to find, pitch and price your first clients',
-      'A personal roadmap to your next level',
-    ],
-    cta: 'Book a mentorship session',
-  },
-];
-
-export function Consulting() {
-  const book = useBooking();
-  return (
-    <section id="consulting" className="bg-[#0f0d0b] py-20 sm:py-28 border-t border-bone/10">
-      <div className="wrap">
-        <SectionHead
-          kicker="Book a 1:1 session"
-          title="Consult"
-          italic="& mentor."
-          aside="Not ready for a full project? Book time with me directly — a strategy session for your content, or mentorship for your editing career."
-        />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {sessions.map((s, i) => (
-            <motion.article
-              key={s.kind}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10% 0px' }}
-              transition={{ duration: 0.9, ease: EASE_OUT, delay: i * 0.1 }}
-              className="relative flex flex-col rounded-xl border border-bone/15 bg-ink p-7 sm:p-10 overflow-hidden"
-            >
-              <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-ember/10 blur-3xl pointer-events-none" />
-              <div className="relative flex items-center justify-between gap-4">
-                <span className="hud text-ember">{s.tag}</span>
-                <span className="hud !text-[9.5px] text-ash flex items-center gap-2">
-                  <Calendar size={12} /> {s.length}
-                </span>
-              </div>
-              <h3 className="relative font-display text-bone text-5xl sm:text-6xl leading-[0.92] mt-8">
-                {s.title} <span className="italic text-bone/55">{s.italic}</span>
-              </h3>
-              <p className="relative mt-4 text-bone/65 leading-relaxed max-w-md">{s.who}</p>
-              <ul className="relative mt-8 grid gap-3 text-bone/90 text-[15px]">
-                {s.points.map((p) => (
                   <li key={p} className="flex gap-3 items-start">
                     <Check size={15} className="mt-1 shrink-0 text-ember" /> {p}
                   </li>
@@ -238,29 +104,64 @@ export function Consulting() {
               </ul>
               <button
                 type="button"
-                onClick={() => book(s.kind)}
                 data-cursor=""
-                className="relative mt-10 self-start inline-flex items-center gap-3 rounded-full bg-bone text-ink pl-6 pr-2 py-2 hover:bg-ember transition-colors group"
+                onClick={() => {
+                  update({ format: o.format });
+                  book('project');
+                }}
+                className="group mt-auto self-start inline-flex items-center gap-4 rounded-full border border-bone/30 text-bone pl-6 pr-2 py-2 hover:bg-bone hover:text-ink transition-colors"
               >
-                <span className="font-medium">{s.cta}</span>
-                <span className="w-10 h-10 rounded-full bg-ink text-bone grid place-items-center group-hover:rotate-45 transition-transform duration-500">
+                {o.cta}
+                <span className="w-10 h-10 rounded-full bg-bone text-ink grid place-items-center group-hover:bg-ink group-hover:text-bone group-hover:rotate-45 transition-all duration-500">
                   <ArrowUpRight size={17} />
                 </span>
               </button>
-            </motion.article>
+            </FadeUp>
           ))}
         </div>
+
+        {/* Smaller first step for clients who aren't ready for a project */}
+        <FadeUp className="mt-20 sm:mt-24 pt-10 border-t border-bone/15 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+          <div className="lg:col-span-5">
+            <h3 className="font-display text-bone text-4xl sm:text-5xl leading-[1]">Want advice first?</h3>
+            <p className="mt-4 text-bone/65 leading-relaxed max-w-md">
+              Book a 45-minute content consultation, one to one, for founders, creators and marketing teams.
+            </p>
+            <button
+              type="button"
+              data-cursor=""
+              onClick={() => book('consult')}
+              className="mt-6 py-2 text-bone underline underline-offset-4 decoration-ember hover:text-ember transition-colors"
+            >
+              Book a consultation
+            </button>
+          </div>
+          <ul className="lg:col-span-7 grid sm:grid-cols-2 gap-x-8 gap-y-4 text-bone/85 text-[15px] content-start">
+            {consultPoints.map((p) => (
+              <li key={p} className="flex gap-3 items-start">
+                <Check size={15} className="mt-1 shrink-0 text-ember" /> {p}
+              </li>
+            ))}
+          </ul>
+        </FadeUp>
       </div>
     </section>
   );
 }
 
+const consultPoints = [
+  'Audit of your current videos and retention drop-offs',
+  'Hook, format and pacing strategy for your niche',
+  'A content plan you can shoot next week',
+  'Recording and written action notes after the call',
+];
+
 /* ───────── FAQ ───────── */
 const faqs = [
-  { q: 'How fast is turnaround?', a: 'Reels typically in 2–3 days, VSLs and long-form in about a week depending on length and motion design. Timelines are confirmed on the call.' },
+  { q: 'How fast is turnaround?', a: 'Reels typically in 2–3 days, ads and long-form in about a week depending on length and motion design. Timelines are confirmed on the call.' },
   { q: 'How do revisions work?', a: 'Revision rounds are agreed up front. We lock the hook and structure first, so most projects land quickly.' },
   { q: 'Do you work with international clients?', a: 'Yes — fully remote, worldwide, across time zones.' },
-  { q: 'What happens in a consultation or mentorship call?', a: 'A focused 1:1 video call. Consultations audit your content and leave you with a plan; mentorship reviews your edits and maps out how to grow as an editor.' },
+  { q: 'What happens in a consultation?', a: 'A focused 1:1 video call. We audit your current content, and you leave with a plan, a recording and written notes.' },
 ];
 
 export function FAQ() {
@@ -334,7 +235,7 @@ export function StickyCTA() {
             </span>
             <span className="text-left">
               <span className="block text-sm font-medium leading-tight">Book a free call</span>
-              <span className="hud !text-[8.5px] !tracking-[0.12em] text-ink/60">Pick a time on Calendly</span>
+              <span className="hud !text-[8.5px] !tracking-[0.12em] text-ink/60">Share your brief, pick a time</span>
             </span>
           </motion.button>
         </div>

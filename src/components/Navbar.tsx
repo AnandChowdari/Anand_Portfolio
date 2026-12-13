@@ -5,11 +5,12 @@ import { useLenis } from 'lenis/react';
 import { siteConfig } from '../config/site';
 import { useBooking } from './cinema/primitives';
 
-const links = [
-  { id: 'work', label: 'Work' },
+/** `to` opens a page; `id` scrolls to a homepage section. */
+const links: { label: string; to?: string; id?: string }[] = [
+  { to: '/work', label: 'Work' },
   { id: 'results', label: 'Results' },
   { id: 'services', label: 'Services' },
-  { id: 'consulting', label: 'Consulting' },
+  { id: 'process', label: 'Process' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -36,10 +37,11 @@ export default function Navbar() {
     else lenis?.start();
   }, [open, lenis]);
 
-  const go = (e: React.MouseEvent, id: string) => {
-    if (!onHome) return; // let the Link navigate home
-    e.preventDefault();
+  const go = (e: React.MouseEvent, id?: string) => {
     setOpen(false);
+    if (!onHome || !id) return; // let the Link change page
+    e.preventDefault();
+    lenis?.start();
     lenis?.scrollTo(`#${id}`, { duration: 1.6 });
   };
 
@@ -58,8 +60,8 @@ export default function Navbar() {
 
           <ul className="hidden md:flex items-center gap-8">
             {links.map((l) => (
-              <li key={l.id}>
-                <Link to={`/#${l.id}`} onClick={(e) => go(e, l.id)} className="hud text-bone/75 hover:text-bone transition-colors relative group">
+              <li key={l.label}>
+                <Link to={l.to ?? `/#${l.id}`} onClick={(e) => go(e, l.id)} className="hud text-bone/75 hover:text-bone transition-colors relative group">
                   {l.label}
                   <span className="absolute -bottom-1 left-0 h-px w-0 bg-ember group-hover:w-full transition-[width] duration-500" />
                 </Link>
@@ -101,9 +103,9 @@ export default function Navbar() {
           >
             <ul className="space-y-1">
               {links.map((l, i) => (
-                <li key={l.id} className="overflow-hidden">
+                <li key={l.label} className="overflow-hidden">
                   <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.06 }}>
-                    <Link to={`/#${l.id}`} onClick={(e) => go(e, l.id)} className="flex items-baseline gap-4 font-display text-bone text-5xl leading-[1.08]">
+                    <Link to={l.to ?? `/#${l.id}`} onClick={(e) => go(e, l.id)} className="flex items-baseline gap-4 font-display text-bone text-5xl leading-[1.08]">
                       <span className="hud text-ember">0{i + 1}</span>
                       {l.label}
                     </Link>

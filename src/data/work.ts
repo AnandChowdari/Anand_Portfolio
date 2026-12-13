@@ -3,8 +3,11 @@
  * Labels were written after reviewing each clip frame-by-frame — keep them honest.
  */
 
+export type Kind = 'Ad' | 'Product demo' | 'YouTube' | 'Reel' | 'Explainer' | 'Motion';
+
 export type Clip = {
   id: string;
+  kind: Kind;
   src: string;
   poster: string;
   title: string;
@@ -32,97 +35,74 @@ export const showreel = {
 
 /** Ambient 3D motion loops — perfect as seamless texture. */
 export const motionLoops: Clip[] = [
-  { id: 'glass-ui', ...h('Nested Sequence 22'), title: 'Glass UI Stack', note: '3D product-UI motion loop', duration: '0:04', aspect: 'horizontal' },
-  { id: 'disc-cup', ...h('Nested Sequence 23'), title: 'Disc → Cup Morph', note: '3D shape transition', duration: '0:05', aspect: 'horizontal' },
+  { id: 'glass-ui', kind: 'Motion', ...h('Nested Sequence 22'), title: 'Glass UI Stack', note: '3D product-UI motion loop', duration: '0:04', aspect: 'horizontal' },
+  { id: 'disc-cup', kind: 'Motion', ...h('Nested Sequence 23'), title: 'Disc → Cup Morph', note: '3D shape transition', duration: '0:05', aspect: 'horizontal' },
 ];
 
-/** Chapter 01 — Long-form YouTube for Hustle Lifestyle (founder-led business channel). */
+/** Long-form YouTube for Hustle Lifestyle (founder-led business channel). */
 export const longform: Clip[] = [
-  { id: 'hl-ai-jobs', ...h('Nested Sequence 24'), title: 'Will AI Take Your Job?', note: 'Documentary open · press-clipping montage', duration: '0:34', aspect: 'horizontal' },
-  { id: 'hl-business', ...h('Nested Sequence 25'), title: 'The Proven Strategy', note: 'Kinetic type · learning-phase tables', duration: '0:27', aspect: 'horizontal' },
-  { id: 'hl-2031', ...h('Nested Sequence 30'), title: '52% by 2031', note: 'Data-viz storytelling · pie & counters', duration: '0:42', aspect: 'horizontal' },
-  { id: 'hl-mindset', ...h('Nested Sequence 27'), title: 'Founder Mindset', note: 'Comic-panel duotone treatment', duration: '0:06', aspect: 'horizontal' },
-  { id: 'hl-ceo', ...h('Nested Sequence 32'), title: 'Road to CEO', note: 'Map animation · 3-2-1 countdown', duration: '0:45', aspect: 'horizontal' },
-  { id: 'hl-crore', ...h('Nested Sequence 29'), title: 'The Crore Outcome', note: 'Department infographic build', duration: '0:36', aspect: 'horizontal' },
-  { id: 'hl-graduate', ...h('Nested Sequence 31'), title: 'Graduate → Employee', note: 'Cut-out character transitions', duration: '0:47', aspect: 'horizontal' },
-  { id: 'hl-checklist', ...h('Nested Sequence 28'), title: 'Five-Step Checklist', note: 'Face-cam + animated list', duration: '0:09', aspect: 'horizontal' },
-  { id: 'hl-curve', ...h('Nested Sequence 26'), title: 'The Learning Curve', note: 'Graph animation · tables', duration: '0:12', aspect: 'horizontal' },
+  { id: 'hl-ai-jobs', kind: 'YouTube', ...h('Nested Sequence 24'), title: 'Will AI Take Your Job?', note: 'Documentary open · press-clipping montage', duration: '0:34', aspect: 'horizontal' },
+  { id: 'hl-business', kind: 'YouTube', ...h('Nested Sequence 25'), title: 'The Proven Strategy', note: 'Kinetic type · learning-phase tables', duration: '0:27', aspect: 'horizontal' },
+  { id: 'hl-2031', kind: 'YouTube', ...h('Nested Sequence 30'), title: '52% by 2031', note: 'Data-viz storytelling · pie & counters', duration: '0:42', aspect: 'horizontal' },
+  { id: 'hl-mindset', kind: 'YouTube', ...h('Nested Sequence 27'), title: 'Founder Mindset', note: 'Comic-panel duotone treatment', duration: '0:06', aspect: 'horizontal' },
+  { id: 'hl-ceo', kind: 'YouTube', ...h('Nested Sequence 32'), title: 'Road to CEO', note: 'Map animation · 3-2-1 countdown', duration: '0:45', aspect: 'horizontal' },
+  { id: 'hl-crore', kind: 'YouTube', ...h('Nested Sequence 29'), title: 'The Crore Outcome', note: 'Department infographic build', duration: '0:36', aspect: 'horizontal' },
+  { id: 'hl-graduate', kind: 'YouTube', ...h('Nested Sequence 31'), title: 'Graduate → Employee', note: 'Cut-out character transitions', duration: '0:47', aspect: 'horizontal' },
+  { id: 'hl-checklist', kind: 'YouTube', ...h('Nested Sequence 28'), title: 'Five-Step Checklist', note: 'Face-cam + animated list', duration: '0:09', aspect: 'horizontal' },
+  { id: 'hl-curve', kind: 'YouTube', ...h('Nested Sequence 26'), title: 'The Learning Curve', note: 'Graph animation · tables', duration: '0:12', aspect: 'horizontal' },
 ];
 
-/** Chapter 02 — Aviation: Horizon Aviation Academy & its pilot-founder's channel. */
+/** Aviation: Horizon Aviation Academy & its pilot-founder's channel. */
 export const aviation: Clip[] = [
-  { id: 'av-admissions', ...v('Ad 3'), title: 'Horizon Admissions Ad', note: 'Paid ad · syllabus + flight footage', duration: '0:34', aspect: 'vertical' },
-  { id: 'av-ka52', ...v('Nested Sequence 18'), title: 'Meet the KA-52', note: 'Action cut · VFX & sound design', duration: '0:43', aspect: 'vertical' },
-  { id: 'av-airshow', ...v('Nested Sequence 19'), title: 'Dubai Airshow Tour', note: 'Glitch transitions · event recap', duration: '1:07', aspect: 'vertical' },
-  { id: 'av-beast', ...v('Russian Helicopter'), title: 'POV: The Beast', note: 'Hook-first reveal format', duration: '0:32', aspect: 'vertical' },
-  { id: 'av-industry', ...v('Dubai Airshow - 1_1'), title: 'Inside the Industry', note: 'On-location talking reel', duration: '0:48', aspect: 'vertical' },
-  { id: 'av-vlog', ...v('Nested Sequence 17'), title: 'A Pilot’s Week', note: 'Lifestyle vlog · word-synced captions', duration: '0:34', aspect: 'vertical' },
-  { id: 'av-mistake', ...v('Nested Sequence 20'), title: 'Mistake #1', note: 'Student education · 3D calculator', duration: '0:10', aspect: 'vertical' },
-  { id: 'av-strong', ...v('Nested Sequence 14'), title: 'Why It Holds', note: 'Meme-paced explainer', duration: '0:17', aspect: 'vertical' },
-  { id: 'av-fuel', ...v('Nested Sequence 15'), title: 'Let’s Understand Fuel', note: 'Green-screen explainer', duration: '0:08', aspect: 'vertical' },
-  { id: 'av-exam', ...v('Nested Sequence 12 1'), title: 'Exam Season', note: 'Pop-art cut-outs · humour beats', duration: '0:27', aspect: 'vertical' },
+  { id: 'av-admissions', kind: 'Ad', ...v('Ad 3'), title: 'Horizon Admissions Ad', note: 'Paid ad · syllabus + flight footage', duration: '0:34', aspect: 'vertical' },
+  { id: 'av-ka52', kind: 'Reel', ...v('Nested Sequence 18'), title: 'Meet the KA-52', note: 'Action cut · VFX & sound design', duration: '0:43', aspect: 'vertical' },
+  { id: 'av-airshow', kind: 'Reel', ...v('Nested Sequence 19'), title: 'Dubai Airshow Tour', note: 'Glitch transitions · event recap', duration: '1:07', aspect: 'vertical' },
+  { id: 'av-beast', kind: 'Reel', ...v('Russian Helicopter'), title: 'POV: The Beast', note: 'Hook-first reveal format', duration: '0:32', aspect: 'vertical' },
+  { id: 'av-industry', kind: 'Reel', ...v('Dubai Airshow - 1_1'), title: 'Inside the Industry', note: 'On-location talking reel', duration: '0:48', aspect: 'vertical' },
+  { id: 'av-vlog', kind: 'Reel', ...v('Nested Sequence 17'), title: 'A Pilot’s Week', note: 'Lifestyle vlog · word-synced captions', duration: '0:34', aspect: 'vertical' },
+  { id: 'av-mistake', kind: 'Reel', ...v('Nested Sequence 20'), title: 'Mistake #1', note: 'Student education · 3D calculator', duration: '0:10', aspect: 'vertical' },
+  { id: 'av-strong', kind: 'Explainer', ...v('Nested Sequence 14'), title: 'Why It Holds', note: 'Meme-paced explainer', duration: '0:17', aspect: 'vertical' },
+  { id: 'av-fuel', kind: 'Explainer', ...v('Nested Sequence 15'), title: 'Let’s Understand Fuel', note: 'Green-screen explainer', duration: '0:08', aspect: 'vertical' },
+  { id: 'av-exam', kind: 'Reel', ...v('Nested Sequence 12 1'), title: 'Exam Season', note: 'Pop-art cut-outs · humour beats', duration: '0:27', aspect: 'vertical' },
 ];
 
-/** Chapter 03 — Science & AI explainers (AstroPhile). Heavy 3D / motion design. */
+/** Science & AI explainers (AstroPhile). Heavy 3D / motion design. */
 export const explainers: Clip[] = [
-  { id: 'sx-quantum', ...v('Quantum Computers Ep-2'), title: 'Quantum Computers, Ep. 2', note: 'Qubits & state vectors in 3D', duration: '1:05', aspect: 'vertical' },
-  { id: 'sx-mirror', ...v('What is Color of a Mirror'), title: 'What Colour Is a Mirror?', note: 'Light, eye & brain · 3D breakdown', duration: '0:57', aspect: 'vertical' },
-  { id: 'sx-color', ...v('Nested Sequence 03'), title: 'How We See Colour', note: '3D eye & brain · physics explainer', duration: '0:17', aspect: 'vertical' },
-  { id: 'sx-moon', ...v('Nested Sequence 07'), title: 'The Moon, Then & Now', note: 'Atmospheric 3D', duration: '0:15', aspect: 'vertical' },
-  { id: 'sx-ai', ...v('Nested Sequence 10'), title: 'What Is an LLM?', note: 'Iceberg + 3D vector space', duration: '0:12', aspect: 'vertical' },
-  { id: 'sx-sun', ...v('Nested Sequence 04'), title: 'Why the Sun Burns', note: 'Atomic fusion animation', duration: '0:14', aspect: 'vertical' },
-  { id: 'sx-sky', ...v('Nested Sequence 05'), title: 'Why Is the Sky Blue?', note: 'Molecule & spectrum motion', duration: '0:31', aspect: 'vertical' },
-  { id: 'sx-camera', ...v('Nested Sequence 08'), title: 'How a Camera Works', note: 'Lens → photodiode breakdown', duration: '0:14', aspect: 'vertical' },
-  { id: 'sx-iss', ...v('Nested Sequence 06'), title: 'The Size of the ISS', note: 'Scale comparison in 3D', duration: '0:19', aspect: 'vertical' },
-  { id: 'sx-time', ...v('Nested Sequence 09'), title: 'Time Dilation', note: 'Light-clock diagrams', duration: '0:18', aspect: 'vertical' },
+  { id: 'sx-quantum', kind: 'Explainer', ...v('Quantum Computers Ep-2'), title: 'Quantum Computers, Ep. 2', note: 'Qubits & state vectors in 3D', duration: '1:05', aspect: 'vertical' },
+  { id: 'sx-mirror', kind: 'Explainer', ...v('What is Color of a Mirror'), title: 'What Colour Is a Mirror?', note: 'Light, eye & brain · 3D breakdown', duration: '0:57', aspect: 'vertical' },
+  { id: 'sx-color', kind: 'Explainer', ...v('Nested Sequence 03'), title: 'How We See Colour', note: '3D eye & brain · physics explainer', duration: '0:17', aspect: 'vertical' },
+  { id: 'sx-moon', kind: 'Explainer', ...v('Nested Sequence 07'), title: 'The Moon, Then & Now', note: 'Atmospheric 3D', duration: '0:15', aspect: 'vertical' },
+  { id: 'sx-ai', kind: 'Explainer', ...v('Nested Sequence 10'), title: 'What Is an LLM?', note: 'Iceberg + 3D vector space', duration: '0:12', aspect: 'vertical' },
+  { id: 'sx-sun', kind: 'Explainer', ...v('Nested Sequence 04'), title: 'Why the Sun Burns', note: 'Atomic fusion animation', duration: '0:14', aspect: 'vertical' },
+  { id: 'sx-sky', kind: 'Explainer', ...v('Nested Sequence 05'), title: 'Why Is the Sky Blue?', note: 'Molecule & spectrum motion', duration: '0:31', aspect: 'vertical' },
+  { id: 'sx-camera', kind: 'Explainer', ...v('Nested Sequence 08'), title: 'How a Camera Works', note: 'Lens → photodiode breakdown', duration: '0:14', aspect: 'vertical' },
+  { id: 'sx-iss', kind: 'Explainer', ...v('Nested Sequence 06'), title: 'The Size of the ISS', note: 'Scale comparison in 3D', duration: '0:19', aspect: 'vertical' },
+  { id: 'sx-time', kind: 'Explainer', ...v('Nested Sequence 09'), title: 'Time Dilation', note: 'Light-clock diagrams', duration: '0:18', aspect: 'vertical' },
 ];
 
 /** Founder & creator reels. */
 export const founders: Clip[] = [
-  { id: 'fd-fund', ...v('Sequence 01'), title: 'From Funding to 18M', note: 'Founder story · editorial cut-outs', duration: '0:41', aspect: 'vertical' },
-  { id: 'fd-client', ...v('Land your client V1_1'), title: 'Land Your First Client', note: 'Creator education · talking head', duration: '1:23', aspect: 'vertical' },
-  { id: 'fd-pricing', ...v('Nested Sequence 21'), title: 'The Pricing Talk', note: 'Coach reel · editorial infographics', duration: '0:46', aspect: 'vertical' },
-  { id: 'fd-night', ...v('Nested Sequence 11'), title: 'Night Walk', note: 'Cinematic short · grade & pacing', duration: '0:15', aspect: 'vertical' },
+  { id: 'fd-fund', kind: 'Reel', ...v('Sequence 01'), title: 'From Funding to 18M', note: 'Founder story · editorial cut-outs', duration: '0:41', aspect: 'vertical' },
+  { id: 'fd-client', kind: 'Reel', ...v('Land your client V1_1'), title: 'Land Your First Client', note: 'Creator education · talking head', duration: '1:23', aspect: 'vertical' },
+  { id: 'fd-pricing', kind: 'Reel', ...v('Nested Sequence 21'), title: 'The Pricing Talk', note: 'Coach reel · editorial infographics', duration: '0:46', aspect: 'vertical' },
+  { id: 'fd-night', kind: 'Reel', ...v('Nested Sequence 11'), title: 'Night Walk', note: 'Cinematic short · grade & pacing', duration: '0:15', aspect: 'vertical' },
 ];
 
-export const chapters = [
-  {
-    id: 'aviation',
-    index: '01',
-    title: 'Aviation',
-    italic: 'at altitude.',
-    client: 'Horizon Aviation Academy',
-    blurb: 'Admissions ads, airshow recaps and student explainers for a pilot-training academy and its founder’s channel — the campaign behind 50+ paid enrollments.',
-    clips: aviation,
-  },
-  {
-    id: 'explainers',
-    index: '02',
-    title: 'Science,',
-    italic: 'made visible.',
-    client: 'AstroPhile · Explainers',
-    blurb: 'Physics, quantum and AI explained in under a minute — built almost entirely in 3D and motion design.',
-    clips: explainers,
-  },
-  {
-    id: 'founders',
-    index: '03',
-    title: 'Founders',
-    italic: '& creators.',
-    client: 'Personal brands',
-    blurb: 'Founder stories, creator education and cinematic shorts — edits that turn a face on camera into authority.',
-    clips: founders,
-  },
-  {
-    id: 'longform',
-    index: '04',
-    title: 'Long-form',
-    italic: 'that holds.',
-    client: 'Hustle Lifestyle · YouTube',
-    blurb: 'A founder-led business channel built on 25-minute documentaries. Press clippings, data-viz, kinetic type and comic-panel grades — every beat designed to stop the drop-off.',
-    clips: longform,
-  },
-] as const;
+/** AI & software tools: product demos and creator reels. */
+export const tools: Clip[] = [
+  { id: 'tl-explee', kind: 'Product demo', ...v('explee'), title: 'Explee: AI Client Finder', note: 'For Blockwee · UI animation', duration: '0:30', aspect: 'vertical' },
+  { id: 'tl-sellbird', kind: 'Product demo', ...v('sellbird'), title: 'Sellbird for Claude Code', note: 'For Blockwee · setup walkthrough', duration: '0:26', aspect: 'vertical' },
+  { id: 'tl-sound', kind: 'Reel', ...v('claude-sound'), title: 'Claude, Sound Designer', note: 'Animated timeline · kinetic type', duration: '0:32', aspect: 'vertical' },
+  { id: 'tl-prompt', kind: 'Product demo', ...v('prompt-motion'), title: 'The Prompt Motion Library', note: 'For Blockwee · website walkthrough', duration: '0:24', aspect: 'vertical' },
+];
+
+/** Everything on /work, in display order. The paid ad leads. */
+export const allWork: Clip[] = [...aviation.slice(0, 1), ...tools, ...aviation.slice(1), ...founders, ...longform, ...explainers, ...motionLoops];
+
+/** Homepage shortlist: one wide clip, then four vertical ones. */
+export const selectedWork: Clip[] = ['hl-2031', 'tl-explee', 'fd-fund', 'sx-quantum', 'av-beast'].map(
+  (id) => allWork.find((c) => c.id === id)!,
+);
 
 export const caseStudies = [
   {

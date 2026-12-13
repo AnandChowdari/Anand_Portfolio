@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Calendar, Check, Instagram, Linkedin, Mail, Send } from 'lucide-react';
-import emailjs from 'emailjs-com';
 import { Link } from 'react-router-dom';
 import { caseStudies, voices } from '@/data/work';
 import { siteConfig, getMailtoUrl } from '@/config/site';
+import { sendInquiry } from '@/lib/inquiry';
 import { useToast } from '@/components/ui/use-toast';
+import { briefToText, useBrief } from './brief';
 import { ClipCard, EASE_OUT, FadeUp, Reveal, useBooking } from './primitives';
 import { SectionHead } from './Sales';
 
@@ -32,29 +33,12 @@ function Counter({ value, suffix = '', className = '' }: { value: number; suffix
   );
 }
 
-/* ───────── Ticker ───────── */
-export function Ticker() {
-  const items = ['VSLs', 'Documentaries', 'Short-form', 'Motion design', '3D explainers', 'Sound design', 'Colour', 'Consulting'];
-  const row = [...items, ...items];
-  return (
-    <div className="bg-ember text-ink py-4 overflow-hidden" aria-hidden>
-      <div className="marquee flex w-max gap-10 whitespace-nowrap">
-        {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-10 font-display text-3xl sm:text-4xl italic">
-            {t} <span className="not-italic text-xl">✺</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /* ───────── Case files ───────── */
 export function CaseFiles() {
   return (
     <section id="results" className="bg-[#0f0d0b] py-20 sm:py-28 border-t border-bone/10">
       <div className="wrap">
-        <SectionHead kicker="Verified results" title="Case" italic="files." aside="Two campaigns, real numbers, in the clients’ own words." />
+        <SectionHead title="Case" italic="files." aside="Two campaigns, real numbers, in the clients’ own words." />
         <div className="space-y-20 sm:space-y-28">
           {caseStudies.map((cs, i) => {
             const vertical = cs.clip.aspect === 'vertical';
@@ -162,7 +146,7 @@ export function Process() {
   return (
     <section id="process" className="bg-ink py-20 sm:py-28 border-t border-bone/10">
       <div className="wrap">
-        <SectionHead kicker="Process" title="How a cut" italic="comes together." />
+        <SectionHead title="How a cut" italic="comes together." />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-bone/15 border-y border-bone/15">
           {steps.map((s, i) => (
             <FadeUp key={s.n} delay={i * 0.07} className="bg-ink py-8 sm:px-6 first:sm:pl-0 group">
@@ -184,17 +168,19 @@ export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', type: 'Editing project', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  // Answers from the guide travel with the message.
+  const { brief } = useBrief();
+  const answers = briefToText({ ...brief, details: '', link: '', timeline: '', budget: '' });
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
     try {
-      await emailjs.send(
-        siteConfig.emailjs.service,
-        siteConfig.emailjs.template,
-        { name: form.name, email: form.email, message: `[${form.type}]\n\n${form.message}` },
-        siteConfig.emailjs.publicKey,
-      );
+      await sendInquiry({
+        name: form.name,
+        email: form.email,
+        message: [`[${form.type}]`, form.type === 'Editing project' && answers, form.message].filter(Boolean).join('\n\n'),
+      });
       setSent(true);
       setForm({ name: '', email: '', type: form.type, message: '' });
     } catch {
@@ -233,7 +219,7 @@ export function Contact() {
               className="group flex items-center justify-between w-full rounded-full bg-bone text-ink pl-6 pr-2 py-2 hover:bg-ember transition-colors duration-300"
             >
               <span className="flex items-center gap-3 text-base sm:text-lg font-medium">
-                <Calendar size={18} /> Book a call on Calendly
+                <Calendar size={18} /> Share your brief and book
               </span>
               <span className="w-11 h-11 rounded-full bg-ink text-bone grid place-items-center group-hover:rotate-45 transition-transform duration-500">
                 <ArrowUpRight size={19} />
@@ -260,7 +246,7 @@ export function Contact() {
               </a>
             </div>
             <ul className="mt-6 space-y-2 text-bone/60 text-[15px]">
-              {['Free 15-min project call', 'Clear quote within 24 hours', 'Remote · worldwide'].map((t) => (
+              {['Free project call', 'Clear quote within 24 hours', 'Remote · worldwide'].map((t) => (
                 <li key={t} className="flex gap-3 items-center">
                   <Check size={14} className="text-ember" /> {t}
                 </li>
@@ -306,6 +292,11 @@ export function Contact() {
                   </div>
                 </div>
                 <label className="sr-only" htmlFor="c-msg">Message</label>
+                {answers && form.type === 'Editing project' && (
+                  <p className="mt-5 text-sm text-ash whitespace-pre-line">
+                    {`Included with your message:\n${answers}`}
+                  </p>
+                )}
                 <textarea id="c-msg" required rows={4} className={`${field} resize-none`} placeholder="What are we making? Format, timeline, budget…" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
                 <button
                   type="submit"
@@ -333,10 +324,10 @@ export function Footer() {
     <footer ref={ref} className="bg-ink border-t border-bone/10 pt-12 overflow-hidden">
       <div className="wrap flex flex-col sm:flex-row justify-between gap-6 hud text-ash">
         <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
-          <a href="#work" className="hover:text-bone">Work</a>
-          <a href="#services" className="hover:text-bone">Services</a>
-          <a href="#consulting" className="hover:text-bone">Consulting</a>
-          <a href="#contact" className="hover:text-bone">Contact</a>
+          <Link to="/work" className="hover:text-bone">Work</Link>
+          <Link to="/#services" className="hover:text-bone">Services</Link>
+          <Link to="/mentorship" className="hover:text-bone">Editor mentorship</Link>
+          <Link to="/#contact" className="hover:text-bone">Contact</Link>
           <Link to="/resume" className="hover:text-bone">Résumé</Link>
         </nav>
         <span>© {new Date().getFullYear()} {siteConfig.name} · Remote worldwide</span>

@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'Anand Chowdari',
   title: 'Video Editor & Motion Designer',
   description:
-    'Over the last 5+ years, I’ve worked with 25+ founders, brands, and creators — delivering 50M+ organic views, scaling YouTube channels, and editing high-converting video sales letters.',
+    'Over the last 5+ years, I’ve worked with 25+ founders, brands, and creators — delivering 50M+ organic views, scaling YouTube channels, and editing ads and product demos.',
 
   /**
    * ⚠️ Replace with your real Calendly event links.

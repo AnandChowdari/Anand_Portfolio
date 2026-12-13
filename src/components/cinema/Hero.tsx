@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform, useMotionTemplate } from 'framer-motio
 import { Play, ArrowDown } from 'lucide-react';
 import { showreel } from '@/data/work';
 import { EASE_OUT, Magnetic, useBooking, useLightbox } from './primitives';
-import { RotatingWord } from './Sales';
 
 function useTimecode(video: React.RefObject<HTMLVideoElement>, out: React.RefObject<HTMLSpanElement>) {
   useEffect(() => {
@@ -19,7 +18,7 @@ function useTimecode(video: React.RefObject<HTMLVideoElement>, out: React.RefObj
   }, [video, out]);
 }
 
-export default function Hero({ ready }: { ready: boolean }) {
+export default function Hero() {
   const wrap = useRef<HTMLElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const open = useLightbox();
@@ -45,23 +44,23 @@ export default function Hero({ ready }: { ready: boolean }) {
 
   useEffect(() => {
     const v = vid.current;
-    if (!ready || !v || !wrap.current) return;
+    if (!v || !wrap.current) return;
     // Hero loop plays only while the hero is on screen.
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
     io.observe(wrap.current);
     return () => io.disconnect();
-  }, [ready]);
+  }, []);
 
   const openReel = () => open({ src: showreel.src, poster: showreel.poster, title: showreel.title, aspect: 'horizontal' });
 
   const rise = (d: number) => ({
     initial: { y: '105%' },
-    animate: ready ? { y: '0%' } : {},
-    transition: { duration: 1.3, ease: EASE_OUT, delay: d + 3 },
+    animate: { y: '0%' },
+    transition: { duration: 0.9, ease: EASE_OUT, delay: d },
   });
 
   return (
-    <section ref={wrap} id="home" className="relative h-[210vh] bg-ink">
+    <section ref={wrap} id="home" className="relative h-[170vh] bg-ink">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Reel */}
         <motion.div style={{ clipPath: clip }} className="absolute inset-0 will-change-[clip-path]">
@@ -76,7 +75,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             preload="auto"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-ink/45" />
+          <div className="absolute inset-0 bg-ink/60" />
           <div className="absolute inset-0 vignette" />
         </motion.div>
 
@@ -97,19 +96,22 @@ export default function Hero({ ready }: { ready: boolean }) {
             </h1>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
-              animate={ready ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, ease: EASE_OUT, delay: 3.7 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.35 }}
               className="mt-8 sm:mt-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6"
             >
               <div className="max-w-xl">
                 <p className="text-[26px] sm:text-4xl text-bone leading-[1.1]">
-                  I cut <RotatingWord ready={ready} words={['VSLs', 'documentaries', 'reels', 'ads']} /> that convert.
+                  Retention editing for brands that want to <span className="font-display italic">stand out.</span>
                 </p>
-                <p className="mt-3 text-bone/70 text-[15px] sm:text-base leading-relaxed">
-                  Editor &amp; motion designer behind 50M+ views for founders, creators and academies.
+                <p className="mt-3 text-bone/85 text-[15px] sm:text-base leading-relaxed">
+                  Don’t settle for mediocre content. I make top-notch videos for founders, creators and academies, with 50M+ views delivered.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 pointer-events-auto">
+                <a href="#guide" data-cursor="" className="inline-flex items-center rounded-full bg-ember text-ink font-medium px-6 py-3 hover:bg-bone transition-colors">
+                  Find work like yours
+                </a>
                 <button onClick={openReel} data-cursor="" className="inline-flex items-center gap-3 rounded-full bg-bone text-ink pl-2 pr-6 py-2 hover:bg-ember transition-colors">
                   <span className="w-9 h-9 rounded-full bg-ink text-bone grid place-items-center"><Play size={14} className="fill-current ml-0.5" /></span>
                   <span className="font-medium">Watch reel</span>
@@ -125,20 +127,20 @@ export default function Hero({ ready }: { ready: boolean }) {
         {/* HUD */}
         <motion.div style={{ opacity: hudOpacity }} className="absolute z-30 inset-x-0 top-[calc(11vh+16px)] pointer-events-none">
           <div className="wrap flex justify-between">
-          <motion.span initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 3.9 }} className="hud text-bone/80 flex items-center gap-2">
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="hud text-bone/80 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-ember rec" /> Showreel · 2026
           </motion.span>
-          <motion.span initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 3.9 }} className="hud text-bone/80 tabular-nums">
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="hud text-bone/80 tabular-nums">
             <span ref={tcRef}>00:00:00:00</span>
           </motion.span>
           </div>
         </motion.div>
         <motion.div style={{ opacity: hudOpacity }} className="absolute z-30 inset-x-0 bottom-[calc(11vh+16px)] pointer-events-none">
           <div className="wrap flex justify-between items-end">
-          <motion.span initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 4 }} className="hud text-bone/70 hidden sm:flex items-center gap-2">
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="hud text-bone/70 hidden sm:flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Hyderabad, IN · Booking new projects
           </motion.span>
-          <motion.span initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 4.1 }} className="hud text-bone/70 flex items-center gap-2 ml-auto">
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="hud text-bone/70 flex items-center gap-2 ml-auto">
             Scroll <ArrowDown size={12} className="animate-bounce" />
           </motion.span>
           </div>

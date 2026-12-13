@@ -2,6 +2,9 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useLenis } from 'lenis/react';
+import { sendInquiry } from '@/lib/inquiry';
+import { briefToText, calendlyUrl, useBrief } from './brief';
+import ProjectBrief from './ProjectBrief';
 
 export const EASE = [0.76, 0, 0.24, 1] as const;
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
@@ -201,7 +204,9 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* ───────── Booking modal (Calendly) ───────── */
+/* ───────── Booking modal ─────────
+   Project and consultation bookings collect a short brief first, then open
+   Calendly with it filled in. Mentorship goes straight to the calendar.    */
 export type BookingKind = 'project' | 'consult' | 'mentor';
 const BOOKING_TITLES: Record<BookingKind, string> = {
   project: 'Book a project call',
@@ -213,6 +218,16 @@ export const useBooking = () => useContext(BookingCtx);
 
 export function BookingProvider({ children, links }: { children: React.ReactNode; links: Record<BookingKind, string> }) {
   const [kind, setKind] = useState<BookingKind | null>(null);
+  const [stage, setStage] = useState<'brief' | 'calendar'>('brief');
+  const { brief } = useBrief();
+  const sent = useRef('');
+  const dialog = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const open = useCallback((k: BookingKind) => {
+    opener.current = document.activeElement as HTMLElement | null;
+    setStage(k === 'mentor' ? 'calendar' : 'brief');
+    setKind(k);
+  }, []);
   const lenis = useLenis();
   const close = useCallback(() => setKind(null), []);
   useEffect(() => {
@@ -223,12 +238,47 @@ export function BookingProvider({ children, links }: { children: React.ReactNode
     return () => window.removeEventListener('keydown', onKey);
   }, [kind, lenis, close]);
 
-  const src = kind
-    ? `${links[kind]}?hide_gdpr_banner=1&background_color=0f0d0b&text_color=ede6da&primary_color=ff5a36`
-    : '';
+  // Keep keyboard focus in the dialog while it is open, and give it back on close.
+  useEffect(() => {
+    if (!kind) {
+      opener.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (!dialog.current?.contains(document.activeElement)) dialog.current?.focus({ preventScroll: true });
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !dialog.current) return;
+      const items = [...dialog.current.querySelectorAll<HTMLElement>('button, a[href], input, textarea, iframe')];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', trap);
+    return () => window.removeEventListener('keydown', trap);
+  }, [kind]);
+
+  const finishBrief = () => {
+    setStage('calendar');
+    // Email the brief now, so it arrives even if they never pick a time. Don't resend an unchanged one.
+    const message = `[${kind === 'consult' ? 'Consultation' : 'Project'} brief, sent before booking]\n\n${briefToText(brief)}`;
+    const key = `${brief.name}|${brief.email}|${message}`;
+    if (sent.current === key) return;
+    sent.current = key;
+    sendInquiry({ name: brief.name, email: brief.email, message }).catch(() => {
+      // The booking still carries the brief in Calendly's notes field; allow a retry next time.
+      sent.current = '';
+    });
+  };
+
+  const src = kind ? calendlyUrl(links[kind], kind === 'mentor' ? undefined : brief) : '';
 
   return (
-    <BookingCtx.Provider value={setKind}>
+    <BookingCtx.Provider value={open}>
       {children}
       <AnimatePresence>
         {kind && (
@@ -243,12 +293,14 @@ export function BookingProvider({ children, links }: { children: React.ReactNode
             onClick={close}
           >
             <motion.div
+              ref={dialog}
+              tabIndex={-1}
               initial={{ y: 60, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 60, opacity: 0 }}
               transition={{ duration: 0.6, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full sm:max-w-[980px] h-[92svh] sm:h-[86vh] bg-[#0f0d0b] border border-bone/15 rounded-t-2xl sm:rounded-2xl overflow-hidden flex flex-col"
+              className="relative w-full sm:max-w-[980px] h-[92svh] sm:h-[86vh] bg-[#0f0d0b] border border-bone/15 rounded-t-2xl sm:rounded-2xl overflow-hidden flex flex-col outline-none"
             >
               <div className="flex items-center justify-between px-5 sm:px-7 h-14 border-b border-bone/10 shrink-0">
                 <span className="hud text-bone flex items-center gap-2">
@@ -258,10 +310,23 @@ export function BookingProvider({ children, links }: { children: React.ReactNode
                   <X size={16} />
                 </button>
               </div>
-              <iframe title={BOOKING_TITLES[kind]} src={src} className="w-full flex-1 bg-[#0f0d0b]" />
-              <a href={links[kind]} target="_blank" rel="noopener noreferrer" className="hud text-ash text-center py-3 border-t border-bone/10 hover:text-bone">
-                Trouble loading? Open Calendly in a new tab ↗
-              </a>
+              {stage === 'brief' ? (
+                <ProjectBrief onDone={finishBrief} />
+              ) : (
+                <>
+                  <iframe title={BOOKING_TITLES[kind]} src={src} className="w-full flex-1 bg-[#0f0d0b]" />
+                  <div className="flex flex-wrap justify-center gap-x-8 gap-y-1 px-4 py-3 border-t border-bone/10 text-sm text-ash">
+                    {kind !== 'mentor' && (
+                      <button type="button" onClick={() => setStage('brief')} className="hover:text-bone">
+                        Edit my brief
+                      </button>
+                    )}
+                    <a href={src} target="_blank" rel="noopener noreferrer" className="hover:text-bone">
+                      Trouble loading? Open Calendly in a new tab ↗
+                    </a>
+                  </div>
+                </>
+              )}
             </motion.div>
           </motion.div>
         )}
@@ -277,14 +342,17 @@ export function ClipCard({
   clip,
   className = '',
   index,
+  ratio: fixedRatio,
 }: {
   clip: { src: string; poster: string; title: string; note: string; duration: string; aspect: Media['aspect'] };
   className?: string;
   index?: string;
+  /** Tailwind aspect class, to crop clips of different shapes to match. */
+  ratio?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const open = useLightbox();
-  const ratio = clip.aspect === 'horizontal' ? 'aspect-video' : clip.aspect === 'square' ? 'aspect-square' : 'aspect-[9/16]';
+  const ratio = fixedRatio ?? (clip.aspect === 'horizontal' ? 'aspect-video' : clip.aspect === 'square' ? 'aspect-square' : 'aspect-[9/16]');
 
   useEffect(() => {
     const v = ref.current;
@@ -333,7 +401,7 @@ export function ClipCard({
           preload="none"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25 pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
         <div className="absolute top-0 inset-x-0 flex items-center justify-between p-3 pointer-events-none">
           <span className="hud !text-[9.5px] text-bone/85">{index}</span>
           <span className="hud !text-[9.5px] text-bone/85 tabular-nums">{clip.duration}</span>
