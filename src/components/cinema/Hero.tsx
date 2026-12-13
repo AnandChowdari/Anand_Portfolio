@@ -23,6 +23,7 @@ export default function Hero() {
   const vid = useRef<HTMLVideoElement>(null);
   const open = useLightbox();
   const book = useBooking();
+  const phone = window.matchMedia('(max-width: 640px)').matches;
   const tcRef = useRef<HTMLSpanElement>(null);
   useTimecode(vid, tcRef);
 
@@ -67,8 +68,8 @@ export default function Hero() {
           <motion.video
             ref={vid}
             style={{ scale: vScale }}
-            src={showreel.loop}
-            poster={showreel.poster}
+            src={phone ? showreel.loopMobile : showreel.loop}
+            poster={phone ? showreel.loopPosterMobile : showreel.loopPoster}
             muted
             loop
             playsInline

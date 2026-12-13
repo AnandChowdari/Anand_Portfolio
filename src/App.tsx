@@ -12,6 +12,7 @@ import { BriefProvider } from "./components/cinema/brief";
 import { BookingProvider, LightboxProvider } from "./components/cinema/primitives";
 import { siteConfig } from "./config/site";
 import Index from "./pages/Index";
+import For from "./pages/For";
 import Mentorship from "./pages/Mentorship";
 import Resume from "./pages/Resume";
 import Work from "./pages/Work";
@@ -51,6 +52,7 @@ const AnimatedRoutes = () => {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Index />} />
         <Route path="/work" element={<Work />} />
+        <Route path="/for/:slug" element={<For />} />
         <Route path="/mentorship" element={<Mentorship />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/portfolio" element={<Navigate to="/work" replace />} />

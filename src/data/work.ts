@@ -26,7 +26,11 @@ const h = (file: string) => ({
 });
 
 export const showreel = {
-  loop: '/videos/horizontal/showreel-2026-loop.mp4',
+  /** Silent 24s background loops (0:55 to 1:19 of the reel). Phones get a single vertical panel. */
+  loop: '/videos/horizontal/hero-loop.mp4',
+  loopMobile: '/videos/horizontal/hero-loop-mobile.mp4',
+  loopPoster: '/videos/horizontal/posters/hero-loop.jpg',
+  loopPosterMobile: '/videos/horizontal/posters/hero-loop-mobile.jpg',
   src: '/videos/horizontal/showreel-2026.mp4',
   poster: '/videos/horizontal/posters/showreel-2026.jpg',
   title: 'Showreel — 2026',
