@@ -134,7 +134,7 @@ export const caseStudies = [
       'Demystifying pilot training with testimonial interviews, flight footage and a clear call-to-action — straight into admissions consultations.',
     metrics: [
       { value: 50, suffix: '+', label: 'Paid enrollments' },
-      { value: 3.8, suffix: 'x', label: 'Conversion vs. avg' },
+      { value: 3.8, suffix: 'x', label: 'Return on ad spend' },
       { value: 10, suffix: '/10', label: 'Client rating' },
     ],
     quote:

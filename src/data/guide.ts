@@ -72,11 +72,11 @@ const order: Record<FormatId, string[]> = {
 
 /** What's included + turnaround. Keep in step with the offers and FAQ in Sales.tsx. */
 const plans: Record<FormatId, { name: string; points: string[]; time: string }> = {
-  ads: { name: 'Ads & Product Demos', points: ['3 opening hooks to test', 'Direct-response pacing and captions', 'Cutdowns for every placement'], time: 'About a week, depending on length' },
+  ads: { name: 'Ads & Product Demos', points: ['3 opening hooks to test', 'Direct-response pacing and captions', 'Cutdowns for every placement'], time: '48 hours' },
   youtube: { name: 'Long-form YouTube', points: ['Story structure and retention edit', 'Data-viz, kinetic type and B-roll', 'Shorts cut from every episode'], time: 'About a week per video' },
   reels: { name: 'Short-form Retainer', points: ['Monthly reel volume, on schedule', 'Trend-aware hooks and formats', 'One editor who knows your brand'], time: '2–3 days per reel' },
   motion: { name: 'Explainer & Motion', points: ['3D, kinetic type and infographics', 'Sound design and colour', 'Exports for every platform'], time: 'Depends on the 3D work, confirmed on the call' },
-  unsure: { name: 'Let’s scope it together', points: ['We pin down the goal and audience', 'I recommend the right format', 'You get a clear quote and timeline'], time: 'Reels take 2–3 days, long-form about a week' },
+  unsure: { name: 'Let’s scope it together', points: ['We pin down the goal and audience', 'I recommend the right format', 'You get a clear quote and timeline'], time: 'Ads take 48 hours, reels 2–3 days, long-form about a week' },
 };
 
 const library = new Map<string, Clip>(allWork.map((c) => [c.id, c]));

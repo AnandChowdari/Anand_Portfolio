@@ -246,7 +246,7 @@ export function Contact() {
               </a>
             </div>
             <ul className="mt-6 space-y-2 text-bone/60 text-[15px]">
-              {['Free project call', 'Clear quote within 24 hours', 'Remote · worldwide'].map((t) => (
+              {['Free 15-minute project call', 'Clear quote within 24 hours', 'Remote · worldwide'].map((t) => (
                 <li key={t} className="flex gap-3 items-center">
                   <Check size={14} className="text-ember" /> {t}
                 </li>

@@ -126,7 +126,7 @@ export default function Resume() {
                 </div>
                 <div className="print-contact-row flex items-center gap-2.5">
                   <Globe size={15} className="text-primary print:text-indigo-600 flex-shrink-0" />
-                  <Link to="/" className="hover:underline print-text-dark">anand-portfolio.vercel.app</Link>
+                  <Link to="/" className="hover:underline print-text-dark">anandfolio.vercel.app</Link>
                 </div>
                 <div className="print-contact-row flex items-center gap-2.5">
                   <Mail size={15} className="text-primary print:text-indigo-600 flex-shrink-0" />

@@ -125,7 +125,7 @@ export function Offers() {
           <div className="lg:col-span-5">
             <h3 className="font-display text-bone text-4xl sm:text-5xl leading-[1]">Want advice first?</h3>
             <p className="mt-4 text-bone/65 leading-relaxed max-w-md">
-              Book a 45-minute content consultation, one to one, for founders, creators and marketing teams.
+              Book a content consultation, one to one, for founders, creators and marketing teams.
             </p>
             <button
               type="button"
@@ -158,7 +158,7 @@ const consultPoints = [
 
 /* ───────── FAQ ───────── */
 const faqs = [
-  { q: 'How fast is turnaround?', a: 'Reels typically in 2–3 days, ads and long-form in about a week depending on length and motion design. Timelines are confirmed on the call.' },
+  { q: 'How fast is turnaround?', a: 'Ads and product demos in 48 hours, reels typically in 2–3 days, and long-form in about a week depending on length and motion design. Timelines are confirmed on the call.' },
   { q: 'How do revisions work?', a: 'Revision rounds are agreed up front. We lock the hook and structure first, so most projects land quickly.' },
   { q: 'Do you work with international clients?', a: 'Yes — fully remote, worldwide, across time zones.' },
   { q: 'What happens in a consultation?', a: 'A focused 1:1 video call. We audit your current content, and you leave with a plan, a recording and written notes.' },

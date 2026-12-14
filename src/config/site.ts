@@ -37,7 +37,7 @@ export const siteConfig = {
     { value: '25+', label: 'Clients & Brands', detail: 'Founders, Creators & Studios' },
     { value: '50M+', label: 'Total Views Delivered', detail: 'Across YouTube & Short-Form' },
     { value: '16M+', label: 'Flagship Campaign', detail: 'Hustle Lifestyle Doc + Funnel' },
-    { value: '3.8x', label: 'Conversion Lift', detail: 'Direct-Response Storytelling' },
+    { value: '3.8x', label: 'Return on Ad Spend', detail: 'Direct-Response Storytelling' },
   ],
 };
 
